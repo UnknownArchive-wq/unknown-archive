@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,7 +7,9 @@
     <title>U/A — Archive</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -81,7 +82,9 @@
             outline: none;
         }
 
-        input:focus { border-color: #222; }
+        input:focus {
+            border-color: #222;
+        }
 
         button {
             background: #171717;
@@ -91,7 +94,9 @@
             cursor: pointer;
         }
 
-        button:hover { background: #444; }
+        button:hover {
+            background: #444;
+        }
 
         #message {
             margin-top: 18px;
@@ -109,22 +114,36 @@
         }
 
         @media (max-width: 480px) {
-            .access { flex-direction: column; }
-            button { padding: 16px; }
-            main { margin-top: 90px; }
-            header { flex-wrap: wrap; }
+            .access {
+                flex-direction: column;
+            }
+
+            button {
+                padding: 16px;
+            }
+
+            main {
+                margin-top: 90px;
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
 
 <body>
+
     <header>
         <div class="logo">U/A — ARCHIVE</div>
         <div class="status">ARCHIVE SYSTEM / 001</div>
     </header>
 
     <main>
-        <div class="label">ЗАКРЫТАЯ ИНФОРМАЦИОННАЯ СИСТЕМА</div>
+        <div class="label">
+            ЗАКРЫТАЯ ИНФОРМАЦИОННАЯ СИСТЕМА
+        </div>
 
         <h1>Всё начинается<br>с доступа.</h1>
 
@@ -141,10 +160,15 @@
                 placeholder="Введите идентификационный код"
                 autocomplete="off"
             >
-            <button onclick="checkCode()">ПРОВЕРИТЬ ↗</button>
+
+            <button onclick="checkCode()">
+                ПРОВЕРИТЬ ↗
+            </button>
         </div>
 
-        <div id="message">СИСТЕМА ГОТОВА К РАБОТЕ</div>
+        <div id="message">
+            СИСТЕМА ГОТОВА К РАБОТЕ
+        </div>
     </main>
 
     <footer>
@@ -160,7 +184,11 @@
 
             if (code === "START-001") {
                 window.location.href = "document1.html";
-            } else {
+            }
+            else if (code === "START-029") {
+                window.location.href = "document2.html";
+            }
+            else {
                 message.textContent =
                     "ОШИБКА 403 — КОД НЕ РАСПОЗНАН. ДОСТУП ЗАПРЕЩЁН.";
             }
@@ -169,9 +197,12 @@
         document.getElementById("code").addEventListener(
             "keydown",
             function(event) {
-                if (event.key === "Enter") checkCode();
+                if (event.key === "Enter") {
+                    checkCode();
+                }
             }
         );
     </script>
+
 </body>
 </html>
