@@ -135,77 +135,80 @@
 
 <body>
 
-    <header>
-        <div class="logo">U/A — ARCHIVE</div>
-        <div class="status">ARCHIVE SYSTEM / 001</div>
-    </header>
+<header>
+    <div class="logo">U/A — ARCHIVE</div>
+    <div class="status">ARCHIVE SYSTEM / 001</div>
+</header>
 
-    <main>
-        <div class="label">
-            ЗАКРЫТАЯ ИНФОРМАЦИОННАЯ СИСТЕМА
-        </div>
+<main>
+    <div class="label">
+        ЗАКРЫТАЯ ИНФОРМАЦИОННАЯ СИСТЕМА
+    </div>
 
-        <h1>Всё начинается<br>с доступа.</h1>
+    <h1>Всё начинается<br>с доступа.</h1>
 
-        <p class="description">
-            Вы находитесь в информационной системе архива.
-            Для получения доступа к документам необходимо
-            предоставить действительный идентификационный код.
-        </p>
+    <p class="description">
+        Вы находитесь в информационной системе архива.
+        Для получения доступа к документам необходимо
+        предоставить действительный идентификационный код.
+    </p>
 
-        <div class="access">
-            <input
-                type="text"
-                id="code"
-                placeholder="Введите идентификационный код"
-                autocomplete="off"
-            >
+    <div class="access">
+        <input
+            type="text"
+            id="code"
+            placeholder="Введите идентификационный код"
+            autocomplete="off"
+        >
 
-            <button onclick="checkCode()">
-                ПРОВЕРИТЬ ↗
-            </button>
-        </div>
+        <button onclick="checkCode()">
+            ПРОВЕРИТЬ ↗
+        </button>
+    </div>
 
-        <div id="message">
-            СИСТЕМА ГОТОВА К РАБОТЕ
-        </div>
-    </main>
+    <div id="message">
+        СИСТЕМА ГОТОВА К РАБОТЕ
+    </div>
+</main>
 
-    <footer>
-        U/A ARCHIVE © 2026 — ACCESS RESTRICTED
-    </footer>
+<footer>
+    U/A ARCHIVE © 2026 — ACCESS RESTRICTED
+</footer>
 
-    <script>
-        function checkCode() {
-            const code = document.getElementById("code")
-                .value.trim().toUpperCase();
+<script>
+    function checkCode() {
+        const code = document.getElementById("code")
+            .value.trim().toUpperCase();
 
-            const message = document.getElementById("message");
+        const message = document.getElementById("message");
 
-            if (code === "START-001") {
-                window.location.href = "document1.html";
-            }
-            else if (code === "START-029") {
-                window.location.href = "document2.html";
-            }
-            else if (code === "START-078") {
-                window.location.href = "document3.html";
-            }
-            else {
-                message.textContent =
-                    "ОШИБКА 403 — КОД НЕ РАСПОЗНАН. ДОСТУП ЗАПРЕЩЁН.";
+        if (code === "START-001") {
+            window.location.href = "document1.html";
+        }
+        else if (code === "START-029") {
+            window.location.href = "document2.html";
+        }
+        else if (code === "START-78") {
+            window.location.href = "document3.html";
+        }
+        else if (code === "START-58") {
+            window.location.href = "document4.html";
+        }
+        else {
+            message.textContent =
+                "ОШИБКА 403 — КОД НЕ РАСПОЗНАН. ДОСТУП ЗАПРЕЩЁН.";
+        }
+    }
+
+    document.getElementById("code").addEventListener(
+        "keydown",
+        function(event) {
+            if (event.key === "Enter") {
+                checkCode();
             }
         }
-
-        document.getElementById("code").addEventListener(
-            "keydown",
-            function(event) {
-                if (event.key === "Enter") {
-                    checkCode();
-                }
-            }
-        );
-    </script>
+    );
+</script>
 
 </body>
 </html>
