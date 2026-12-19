@@ -2,120 +2,211 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Archive</title>
-<style>
-* { box-sizing: border-box; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U/A — Archive</title>
 
-body {
-    margin: 0;
-    background: #f2f2f2;
-    color: #111;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-.archive {
-    width: min(700px, 92%);
-    background: #fff;
-    border: 1px solid #bbb;
-    padding: 42px;
-}
+        body {
+            margin: 0;
+            background: #f4f4f2;
+            color: #171717;
+            font-family: Arial, sans-serif;
+        }
 
-h1 {
-    margin: 0 0 8px;
-    font-size: 28px;
-    letter-spacing: 1px;
-}
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #d5d5d5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
 
-.subtitle {
-    margin: 0 0 30px;
-    color: #666;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
 
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #999;
-    background: #fafafa;
-    font-size: 16px;
-    outline: none;
-}
+        .status {
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
 
-button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 14px;
-    border: 0;
-    background: #111;
-    color: #fff;
-    font-size: 15px;
-    cursor: pointer;
-}
+        main {
+            max-width: 720px;
+            margin: 130px auto;
+            padding: 0 25px;
+        }
 
-button:hover {
-    background: #333;
-}
+        .label {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
 
-#message {
-    margin-top: 16px;
-    color: #777;
-    font-size: 13px;
-    min-height: 18px;
-}
-</style>
+        h1 {
+            font-size: clamp(35px, 7vw, 60px);
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 470px;
+        }
+
+        .access {
+            margin-top: 45px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 17px;
+            border: 1px solid #ccc;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #222;
+        }
+
+        button {
+            background: #171717;
+            color: white;
+            border: none;
+            padding: 0 22px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        footer {
+            padding: 20px 8%;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .access {
+                flex-direction: column;
+            }
+
+            button {
+                padding: 16px;
+            }
+
+            main {
+                margin-top: 90px;
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="archive">
-    <h1>ARCHIVE</h1>
-    <p class="subtitle">ACCESS TERMINAL</p>
+<header>
+    <div class="logo">U/A — ARCHIVE</div>
+    <div class="status">ARCHIVE SYSTEM / 001</div>
+</header>
 
-    <input
-        id="code"
-        type="text"
-        placeholder="ENTER ACCESS CODE"
-        autocomplete="off"
-    >
+<main>
+    <div class="label">
+        ЗАКРЫТАЯ ИНФОРМАЦИОННАЯ СИСТЕМА
+    </div>
 
-    <button onclick="openDocument()">OPEN</button>
-    <div id="message"></div>
-</div>
+    <h1>Всё начинается<br>с доступа.</h1>
+
+    <p class="description">
+        Вы находитесь в информационной системе архива.
+        Для получения доступа к документам необходимо
+        предоставить действительный идентификационный код.
+    </p>
+
+    <div class="access">
+        <input
+            type="text"
+            id="code"
+            placeholder="Введите идентификационный код"
+            autocomplete="off"
+        >
+
+        <button onclick="checkCode()">
+            ПРОВЕРИТЬ ↗
+        </button>
+    </div>
+
+    <div id="message">
+        СИСТЕМА ГОТОВА К РАБОТЕ
+    </div>
+</main>
+
+<footer>
+    U/A ARCHIVE © 2026 — ACCESS RESTRICTED
+</footer>
 
 <script>
-function openDocument() {
-    const code = document.getElementById("code")
-        .value.trim().toUpperCase();
+    function checkCode() {
+        const code = document.getElementById("code")
+            .value.trim().toUpperCase();
 
-    const pages = {
-        "START-001": "document1.html",
-        "START-029": "document2.html",
-        "START-78": "document3.html",
-        "START-58": "document4.html",
-        "START-SIR1": "document000.html",
-        "START-909": "document909.html"
-    };
+        const message = document.getElementById("message");
 
-    if (pages[code]) {
-        window.location.href = pages[code];
-    } else {
-        document.getElementById("message")
-            .textContent = "ACCESS DENIED";
-    }
-}
+        const pages = {
+            "START-001": "document1.html",
+            "START-029": "document2.html",
+            "START-78": "document3.html",
+            "START-58": "document4.html",
+            "START-SIR1": "document000.html",
+            "START-909": "document909.html"
+        };
 
-document.getElementById("code")
-    .addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            openDocument();
+        if (pages[code]) {
+            window.location.href = pages[code];
+        } else {
+            message.textContent =
+                "ОШИБКА 403 — КОД НЕ РАСПОЗНАН. ДОСТУП ЗАПРЕЩЁН.";
         }
-    });
+    }
+
+    document.getElementById("code").addEventListener(
+        "keydown",
+        function(event) {
+            if (event.key === "Enter") {
+                checkCode();
+            }
+        }
+    );
 </script>
 
 </body>
